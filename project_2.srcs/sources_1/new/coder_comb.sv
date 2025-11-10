@@ -16,19 +16,19 @@
 //!}
 
 module coder_comb #(
-    parameter integer WIDTH_in = 32,     //! разрядность слагаемых
-    parameter integer WIDTH_out = 20     //! разрядность слагаемых
+    parameter integer WIDTH = 4     //! разрядность слагаемых
 ) (
-    input  [WIDTH_in-1:0] data1_i,     //! первое слагаемое
+    input  [WIDTH-1:0] data1_i,     //! первое слагаемое
 //    input  [WIDTH-1:0] data2_i,     //! второе слагаемое
-    output [  WIDTH_out-1:0] data_o       //! результат сложения
+    output [  WIDTH-1:0] data_o       //! результат сложения
 );
 
   //! непрерывное присваивание, реализующее суммирование
 //  assign data_o = data1_i + data2_i;
 //    assign data_o = data1_i;
-    assign data_o = {data1_i[3:2],2'b00};
-//    assign data_o = {data1_i[31:24], data1_i[15:13], data1_i[23:16], data1_i[7:5]};
+//    assign data_o = {data1_i[3:2],2'b00};
+    assign data_o = {data1_i[1:0],data1_i[3:2]};
+//    assign data_o = {data1_i[31:24], data1_i[15:14], 12'b0, data1_i[23:16], data1_i[7:6]};
 //    assign data_o = 24'hAAAAAA;
 
 endmodule

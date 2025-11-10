@@ -3,8 +3,7 @@
 
 // разрядность шины входных слагаемых
 `ifndef WIDTH
-  `define WIDTH_in 4
-  `define WIDTH_out 4
+  `define WIDTH 4
 `endif
 
 // ширина входных и выходных шин AXI-Stream интерфейса
@@ -12,8 +11,8 @@
 //`define AXIS_OUT_WIDTH $ceil($itor(`WIDTH+1)/8)*8
 
 // Вычисление выравнивания до ближайшего большего кратного 8
-`define AXIS_IN_WIDTH (((`WIDTH_in - 1) / 8) + 1) * 8
-`define AXIS_OUT_WIDTH (((`WIDTH_out - 1) / 8) + 1) * 8
+`define AXIS_IN_WIDTH (((`WIDTH - 1) / 8) + 1) * 8
+`define AXIS_OUT_WIDTH (((`WIDTH - 1) / 8) + 1) * 8
 
 // число транзакций в тесте
 `ifndef TRANS_NUMBER
@@ -37,7 +36,7 @@
 
 // максимальное значение, генерируемое драйвером AXI-Stream интерфейса
 `ifndef MAX_AXIS_VALUE
-  `define MAX_AXIS_VALUE 2**4 - 1 // `WIDTH
+  `define MAX_AXIS_VALUE 2**`WIDTH - 1 // `WIDTH
 `endif
 
 // максимальная длительность теста в тактах

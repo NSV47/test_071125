@@ -21,7 +21,7 @@ module coder_axis_tb ();
   integer seed = `SEED;
 
   // массивы для сохранения входных слагаемых
-  reg [`WIDTH_in-1:0] axis_data1 [0:`TRANS_NUMBER];
+  reg [`WIDTH-1:0] axis_data1 [0:`TRANS_NUMBER];
 //  reg [`WIDTH-1:0] axis_data2 [0:`TRANS_NUMBER];
 
   // счетчики числа слагаемых и результатов суммы
@@ -37,8 +37,7 @@ module coder_axis_tb ();
 
   // проверяемый модуль
   coder_axis_native #(
-      .CODER_WIDTH_in(`WIDTH_in),
-      .CODER_WIDTH_out(`WIDTH_out)
+      .CODER_WIDTH(`WIDTH)
   ) dut (
       .aclk          (aclk),
       .aresetn       (aresetn),

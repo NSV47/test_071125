@@ -3,10 +3,9 @@
 //! В соответствие со стандартом на AXI-Stream ширина шины tdata должна быть кратна 8.
 
 module coder_axis_native #(
-    parameter integer CODER_WIDTH_in = 4,                                        //! разрядность
-    parameter integer CODER_WIDTH_out = 4,                                        //! разрядность 
-    parameter integer IN_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH_in) / 8) * 8,     //! разрядность шины tdata 
-    parameter integer OUT_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH_out) / 8) * 8   //! разрядность шины tdata
+    parameter integer CODER_WIDTH = 4,                                        //! разрядность 
+    parameter integer IN_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH) / 8) * 8,     //! разрядность шины tdata 
+    parameter integer OUT_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH) / 8) * 8   //! разрядность шины tdata
 
 //    parameter integer IN_AXIS_WIDTH  = 32,     //! разрядность шины tdata 
 //    parameter integer OUT_AXIS_WIDTH  = 20   //! разрядность шины tdata 
@@ -27,9 +26,9 @@ module coder_axis_native #(
     input                           data_o_tready    //! сигнал готовности принять данные @end
 );
 
-  reg  [CODER_WIDTH_in-1:0] coder_in_1;  //! первый вход комбинационного кодера 
+  reg  [CODER_WIDTH-1:0] coder_in_1;  //! первый вход комбинационного кодера 
 //  reg  [CODER_WIDTH-1:0] adder_in_2;  //! второй вход комбинационного сумматора
-  wire [  CODER_WIDTH_out-1:0] coder_out;   //! выход комбинационного кодера
+  wire [  CODER_WIDTH-1:0] coder_out;   //! выход комбинационного кодера
 
   wire data1_i_ce; //! сигнал загрузки во входной регистр 
 //  wire data2_i_ce; //! сигнал загрузки во входной регистр второго слагаемого
@@ -49,8 +48,7 @@ module coder_axis_native #(
 
   //! комбинационный 
   coder_comb #(
-      .WIDTH_in(CODER_WIDTH_in),
-      .WIDTH_out(CODER_WIDTH_out)
+      .WIDTH(CODER_WIDTH)
   ) coder_comb (
       .data1_i(coder_in_1),
 //      .data2_i(adder_in_2),
