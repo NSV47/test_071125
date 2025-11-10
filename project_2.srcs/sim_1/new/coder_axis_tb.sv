@@ -4,6 +4,23 @@ module coder_axis_tb ();
   `include "tb_defines.vh"
   `include "tb_tasks.vh"
 
+  // === ПРОВЕРКА ПАРАМЕТРОВ ===
+  initial begin
+    #1; // небольшая задержка для стабилизации
+    $display("\n=== PARAMETER CHECK ===");
+    $display("WIDTH = %0d", `WIDTH);
+    $display("AXIS_IN_WIDTH = %0d", `AXIS_IN_WIDTH);
+    $display("AXIS_OUT_WIDTH = %0d", `AXIS_OUT_WIDTH);
+    $display("MAX_AXIS_VALUE = %0d", `MAX_AXIS_VALUE);
+    $display("TRANS_NUMBER = %0d", `TRANS_NUMBER);
+    
+    if (`MAX_AXIS_VALUE > 2147483647) begin
+      $display("ERROR: MAX_AXIS_VALUE too large for integer!");
+      $finish;
+    end
+    $display("=== PARAMETER CHECK COMPLETE ===\n");
+  end
+
   // тактовый сигнал и сигнал сброса
   reg aclk = 1'b0;
   reg aresetn = 1'b0;

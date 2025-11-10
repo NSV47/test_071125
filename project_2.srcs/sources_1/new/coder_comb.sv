@@ -16,7 +16,7 @@
 //!}
 
 module coder_comb #(
-    parameter integer WIDTH = 4     //! разрядность слагаемых
+    parameter int unsigned WIDTH = 4     //! разрядность слагаемых
 ) (
     input  [WIDTH-1:0] data1_i,     //! первое слагаемое
 //    input  [WIDTH-1:0] data2_i,     //! второе слагаемое

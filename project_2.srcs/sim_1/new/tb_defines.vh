@@ -3,7 +3,7 @@
 
 // разрядность шины входных слагаемых
 `ifndef WIDTH
-  `define WIDTH 4
+  `define WIDTH 32
 `endif
 
 // ширина входных и выходных шин AXI-Stream интерфейса
@@ -36,7 +36,7 @@
 
 // максимальное значение, генерируемое драйвером AXI-Stream интерфейса
 `ifndef MAX_AXIS_VALUE
-  `define MAX_AXIS_VALUE 2**`WIDTH - 1 // `WIDTH
+  `define MAX_AXIS_VALUE 2**(`WIDTH - 1)-1 // `WIDTH
 `endif
 
 // максимальная длительность теста в тактах

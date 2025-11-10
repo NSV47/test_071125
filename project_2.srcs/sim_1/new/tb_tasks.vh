@@ -4,8 +4,8 @@
 `include "tb_defines.vh"
 
 // эталонный сумматор
-task gold_coder(input integer data1_i, output integer data_o); // , input integer data2_i
-  integer gold, in_1; // , in_2
+task gold_coder(input integer unsigned data1_i, output integer unsigned data_o); // , input integer data2_i
+  integer unsigned gold, in_1; // , in_2
   begin
     in_1 = data1_i[`WIDTH-1:0];
 //    in_2 = data2_i[`WIDTH-1:0];
@@ -17,8 +17,8 @@ task gold_coder(input integer data1_i, output integer data_o); // , input intege
 endtask
 
 // сравнение с эталонной моделью
-task compare(input integer data1_i, input integer data_o, inout reg error_flag); // , input integer data2_i
-  integer gold_out, dut_out;
+task compare(input integer unsigned data1_i, input integer unsigned data_o, inout reg error_flag); // , input integer data2_i
+  integer unsigned gold_out, dut_out;
   begin
     gold_coder(data1_i, gold_out); // , data2_i
     dut_out = data_o[`WIDTH-1:0];
@@ -31,7 +31,7 @@ task compare(input integer data1_i, input integer data_o, inout reg error_flag);
 endtask
 
 // проверка число обработанных сложений и завершение теста
-task check_finish(input integer trans_cnt, input integer trans_number, input reg error_flag);
+task check_finish(input integer unsigned trans_cnt, input integer unsigned trans_number, input reg error_flag);
   begin
     if (trans_cnt == trans_number) begin
       if (error_flag) begin
