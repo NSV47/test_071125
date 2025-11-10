@@ -12,7 +12,9 @@
 
 // Вычисление выравнивания до ближайшего большего кратного 8
 `define AXIS_IN_WIDTH (((`WIDTH - 1) / 8) + 1) * 8
-`define AXIS_OUT_WIDTH (((`WIDTH - 1) / 8) + 1) * 8
+//`define AXIS_OUT_WIDTH (((`WIDTH - 12) / 8) + 1) * 8
+`define AXIS_OUT_WIDTH (`WIDTH - 12)
+
 
 // число транзакций в тесте
 `ifndef TRANS_NUMBER

@@ -5,7 +5,8 @@
 module coder_axis_native #(
     parameter int unsigned CODER_WIDTH = 4,                                        //! разрядность 
     parameter int unsigned IN_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH) / 8) * 8,     //! разрядность шины tdata 
-    parameter int unsigned OUT_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH) / 8) * 8   //! разрядность шины tdata
+//    parameter int unsigned OUT_AXIS_WIDTH  = $ceil($itor(CODER_WIDTH-12) / 8) * 8   //! разрядность шины tdata
+    parameter int unsigned OUT_AXIS_WIDTH  = 20   //! разрядность шины tdata
 
 //    parameter integer IN_AXIS_WIDTH  = 32,     //! разрядность шины tdata 
 //    parameter integer OUT_AXIS_WIDTH  = 20   //! разрядность шины tdata 

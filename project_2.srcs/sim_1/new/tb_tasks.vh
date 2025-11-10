@@ -11,8 +11,8 @@ task gold_coder(input integer unsigned data1_i, output integer unsigned data_o);
 //    in_2 = data2_i[`WIDTH-1:0];
 //    data_o = in_1 + in_2;
 //    data_o = in_1;
-    data_o = {data1_i[1:0], data1_i[3:2]};
-//    data_o = {data1_i[31:24], data1_i[15:14], 12'b0, data1_i[23:16], data1_i[7:6]};
+//    data_o = {data1_i[1:0], data1_i[3:2]};
+    data_o = {data1_i[31:24], data1_i[15:14], data1_i[23:16], data1_i[7:6]};
   end
 endtask
 

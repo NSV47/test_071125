@@ -27,8 +27,8 @@ module coder_comb #(
 //  assign data_o = data1_i + data2_i;
 //    assign data_o = data1_i;
 //    assign data_o = {data1_i[3:2],2'b00};
-    assign data_o = {data1_i[1:0],data1_i[3:2]};
-//    assign data_o = {data1_i[31:24], data1_i[15:14], 12'b0, data1_i[23:16], data1_i[7:6]};
+//    assign data_o = {data1_i[1:0],data1_i[3:2]};
+    assign data_o = {data1_i[31:24], data1_i[15:14], data1_i[23:16], data1_i[7:6]};
 //    assign data_o = 24'hAAAAAA;
 
 endmodule
